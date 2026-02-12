@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>투두 리스트 - 습관 관리 앱</title>
+    <meta name="description" content="매일의 할 일을 체크하고 완료 이력을 시각적으로 확인하는 투두 리스트 애플리케이션">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1 class="app-title">
+                <span class="icon">✓</span>
+                오늘의 할 일
+            </h1>
+            <div class="date-display" id="currentDate"></div>
+        </header>
+
+        <!-- Tab Navigation -->
+        <nav class="tab-nav">
+            <button class="tab-button active" data-tab="today" id="todayTab">
+                <span class="tab-icon">📋</span>
+                <span class="tab-label">오늘의 할 일</span>
+            </button>
+            <button class="tab-button" data-tab="manage" id="manageTab">
+                <span class="tab-icon">⚙️</span>
+                <span class="tab-label">할 일 관리</span>
+            </button>
+        </nav>
+
+        <!-- Tab Content Container -->
+        <main class="tab-content-container">
+            
+            <!-- Today Tab -->
+            <div class="tab-content active" id="todayContent">
+                <!-- Today's Checklist -->
+                <section class="checklist-section">
+                    <div class="section-header">
+                        <h2>오늘 할 일 체크</h2>
+                        <div class="completion-badge" id="todayProgress">
+                            <span id="completedCount">0</span>/<span id="totalCount">0</span>
+                        </div>
+                    </div>
+                    <div class="checklist-container" id="checklistContainer">
+                        <div class="empty-state">
+                            <p>아직 등록된 할 일이 없습니다.</p>
+                            <p class="empty-hint">'할 일 관리' 탭에서 새로운 할 일을 추가해보세요!</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Calendar Heatmap -->
+                <section class="heatmap-section">
+                    <div class="section-header">
+                        <h2>완료 이력</h2>
+                        <div class="month-selector">
+                            <button class="month-nav-btn" id="prevMonth">‹</button>
+                            <span class="month-label" id="currentMonth"></span>
+                            <button class="month-nav-btn" id="nextMonth">›</button>
+                        </div>
+                    </div>
+                    <div class="heatmap-container" id="heatmapContainer">
+                        <!-- Calendar heatmap will be rendered here -->
+                    </div>
+                    <div class="heatmap-legend">
+                        <span class="legend-label">적음</span>
+                        <div class="legend-item" data-level="0"></div>
+                        <div class="legend-item" data-level="1"></div>
+                        <div class="legend-item" data-level="2"></div>
+                        <div class="legend-item" data-level="3"></div>
+                        <div class="legend-item" data-level="4"></div>
+                        <span class="legend-label">많음</span>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Manage Tab -->
+            <div class="tab-content" id="manageContent">
+                <!-- Add Todo Form -->
+                <section class="add-todo-section">
+                    <div class="section-header">
+                        <h2>새로운 할 일 추가</h2>
+                    </div>
+                    <form class="add-todo-form" id="addTodoForm">
+                        <div class="form-group">
+                            <label for="todoTitle">할 일 이름 *</label>
+                            <input 
+                                type="text" 
+                                id="todoTitle" 
+                                placeholder="예: 운동하기" 
+                                required
+                                maxlength="50"
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="todoDescription">설명 (선택)</label>
+                            <textarea 
+                                id="todoDescription" 
+                                placeholder="예: 30분 이상 유산소 운동"
+                                rows="3"
+                                maxlength="200"
+                            ></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <span class="btn-icon">+</span>
+                            추가하기
+                        </button>
+                    </form>
+                </section>
+
+                <!-- Todo List -->
+                <section class="todo-list-section">
+                    <div class="section-header">
+                        <h2>등록된 할 일</h2>
+                        <div class="todo-count-badge" id="todoCountBadge">0개</div>
+                    </div>
+                    <div class="todo-list-container" id="todoListContainer">
+                        <div class="empty-state">
+                            <p>아직 등록된 할 일이 없습니다.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
